@@ -1,0 +1,310 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Valentine</title>
+
+<style>
+body{
+  margin:0;
+  height:100vh;
+  overflow:hidden;
+  text-align:center;
+  font-family:"Trebuchet MS", Arial, sans-serif;
+  font-style:italic;
+  color:#fff;
+  background:linear-gradient(135deg,#ff6fa5,#ff9ccf,#ffc1e3);
+}
+
+body.final{
+  position:relative;
+  background:linear-gradient(135deg,#e65a96,#e78abd,#f2bfd9);
+}
+
+body.final::before{
+  content:"";
+  position:absolute;
+  inset:0;
+  background-image:
+  url("data:image/svg+xml;utf8,\
+<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 200'>\
+<path d='M100 180 C20 120 0 80 40 50 C60 35 85 50 100 70 C115 50 140 35 160 50 C200 80 180 120 100 180 Z' fill='white' opacity='0.10'/>\
+</svg>");
+  background-size:180px;
+  background-repeat:repeat;
+  animation:move 80s linear infinite;
+  opacity:0.75;
+  mix-blend-mode:screen;
+}
+
+@keyframes move{
+  from{background-position:0 0;}
+  to{background-position:900px 500px;}
+}
+
+.wrap{
+  height:100vh;
+  display:flex;
+  flex-direction:column;
+  justify-content:center;
+  align-items:center;
+  gap:20px;
+  position:relative;
+  z-index:3;
+}
+
+h1{
+  margin:0;
+  font-size:clamp(28px,4vw,52px);
+}
+
+.btns{
+  display:flex;
+  flex-direction:column;
+  gap:14px;
+  align-items:center;
+}
+
+button{
+  padding:14px 36px;
+  font-size:22px;
+  border:none;
+  border-radius:14px;
+  cursor:pointer;
+  font-style:italic;
+  transition:transform 0.2s ease;
+}
+
+#yesBtn{background:#2ecc71;}
+#noBtn{background:#e74c3c;}
+
+.hide{display:none;}
+
+#yay{
+  position:fixed;
+  top:50%;
+  left:50%;
+  transform:translate(-50%,-50%);
+  font-size:90px;
+  display:none;
+  z-index:6;
+}
+
+#loveContainer{
+  position:fixed;
+  top:50%;
+  left:50%;
+  transform:translate(-50%,-50%);
+  display:none;
+  z-index:7;
+  text-align:center;
+}
+
+/* 🥂 CHAMPAGNE TEXT */
+#loveText{
+  font-size:60px;
+  font-weight:bold;
+  background:linear-gradient(90deg,#fff8e7,#f7e7ce,#e8d3a7);
+  -webkit-background-clip:text;
+  -webkit-text-fill-color:transparent;
+  text-shadow:
+    0 0 10px rgba(247,231,206,0.45),
+    0 0 25px rgba(232,211,167,0.25);
+  animation:pulse 1.8s infinite;
+}
+
+#muah{
+  margin-top:28px;
+  font-size:28px;
+  font-weight:bold;
+  color:#F7E7CE;
+  text-shadow:
+    0 0 8px rgba(247,231,206,0.35);
+  animation:muahFloat 2.4s ease-in-out infinite;
+}
+
+@keyframes pulse{
+  0%,100%{transform:scale(1);}
+  50%{transform:scale(1.05);}
+}
+
+@keyframes muahFloat{
+  0%,100%{transform:translateY(0);}
+  50%{transform:translateY(-6px);}
+}
+
+canvas{
+  position:fixed;
+  inset:0;
+  pointer-events:none;
+  z-index:2;
+}
+</style>
+</head>
+
+<body>
+
+<canvas id="fx"></canvas>
+
+<div class="wrap">
+  <h1 id="title">Will You Be My Valentine ? 💖</h1>
+
+  <div class="btns" id="btnBox">
+    <button id="yesBtn">Yes</button>
+    <button id="noBtn">No</button>
+  </div>
+</div>
+
+<div id="yay">YAYYY!!!</div>
+
+<div id="loveContainer">
+  <div id="loveText">Love You Forever Maryomtyy</div>
+  <div id="muah">Muah 😘</div>
+</div>
+
+<script>
+const yesBtn=document.getElementById("yesBtn");
+const noBtn=document.getElementById("noBtn");
+const title=document.getElementById("title");
+const btnBox=document.getElementById("btnBox");
+const yay=document.getElementById("yay");
+const loveContainer=document.getElementById("loveContainer");
+
+let noClicks=0;
+let yesScale=1;
+
+const phrases=[
+"Are u sure?",
+"Are u sure sure?",
+"U Better Say Yes",
+"please babe"
+];
+
+noBtn.addEventListener("click",()=>{
+if(noClicks<phrases.length){
+  noBtn.textContent=phrases[noClicks];
+  noClicks++;
+  yesScale=Math.min(yesScale+0.15,1.6);
+  yesBtn.style.transform=`scale(${yesScale})`;
+}else{
+  moveNo();
+}
+});
+
+let noIsFixed=false;
+function moveNo(){
+if(!noIsFixed){
+  const r=noBtn.getBoundingClientRect();
+  noBtn.style.position="fixed";
+  noBtn.style.left=r.left+"px";
+  noBtn.style.top=r.top+"px";
+  noIsFixed=true;
+}
+noBtn.style.left=Math.random()*(window.innerWidth-120)+"px";
+noBtn.style.top=Math.random()*(window.innerHeight-60)+"px";
+}
+
+noBtn.addEventListener("mouseenter",()=>{
+if(noClicks>=4) moveNo();
+});
+
+yesBtn.onclick=()=>{
+document.body.classList.add("final");
+title.classList.add("hide");
+btnBox.classList.add("hide");
+
+yay.style.display="block";
+startFireworks();
+
+setTimeout(()=>{
+yay.style.display="none";
+loveContainer.style.display="block";
+},4500);
+};
+
+/* 🎬 CINEMATIC FIREWORKS */
+
+const canvas=document.getElementById("fx");
+const ctx=canvas.getContext("2d");
+canvas.width=innerWidth;
+canvas.height=innerHeight;
+
+window.addEventListener("resize",()=>{
+canvas.width=innerWidth;
+canvas.height=innerHeight;
+});
+
+let sparks=[];
+
+function spawn(cx,cy,lines=56,power=1){
+for(let i=0;i<lines;i++){
+const angle=(Math.PI*2/lines)*i;
+const speed=(4 + Math.random()*2.5)*power;
+sparks.push({
+x:cx,y:cy,
+vx:Math.cos(angle)*speed,
+vy:Math.sin(angle)*speed,
+life:70,
+trail:[]
+});
+}
+}
+
+function draw(){
+ctx.fillStyle="rgba(0,0,0,0.12)";
+ctx.fillRect(0,0,canvas.width,canvas.height);
+
+for(let i=sparks.length-1;i>=0;i--){
+const p=sparks[i];
+
+p.trail.push({x:p.x,y:p.y});
+if(p.trail.length>8) p.trail.shift();
+
+p.x+=p.vx;
+p.y+=p.vy;
+
+p.vx*=0.985;
+p.vy*=0.985;
+p.vy+=0.04;
+
+p.life--;
+
+ctx.beginPath();
+ctx.moveTo(p.trail[0].x,p.trail[0].y);
+for(const t of p.trail){
+ctx.lineTo(t.x,t.y);
+}
+ctx.strokeStyle="rgba(255,235,245,0.7)";
+ctx.lineWidth=2;
+ctx.stroke();
+
+ctx.font="20px serif";
+ctx.fillText("💖",p.x,p.y);
+
+if(p.life<=0) sparks.splice(i,1);
+}
+}
+
+function startFireworks(){
+const cx=innerWidth/2;
+const cy=innerHeight/2;
+
+spawn(cx,cy);
+setTimeout(()=>spawn(cx,cy),700);
+setTimeout(()=>spawn(cx,cy),1400);
+setTimeout(()=>spawn(cx,cy),2100);
+setTimeout(()=>spawn(cx,cy),2800);
+
+const interval=setInterval(draw,16);
+
+setTimeout(()=>{
+clearInterval(interval);
+sparks=[];
+ctx.clearRect(0,0,canvas.width,canvas.height);
+},4500);
+}
+</script>
+
+</body>
+</html>
